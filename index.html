@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Happy Second Monthsary</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fraunces:opsz,wght@9..144,700..800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
@@ -89,6 +89,13 @@ section{max-width:960px;margin:60px auto;padding:0 20px;scroll-margin-top:70px}.
 
 #bgm{top:auto;bottom:calc(18px + env(safe-area-inset-bottom,0px));right:18px;width:auto;height:46px;display:flex;gap:9px;align-items:center;padding:0 16px;border:1px solid #ead3cd;border-radius:99px;background:#fffaf5;color:#793447;box-shadow:0 6px 24px #79344725;font-size:.8rem;font-weight:800;z-index:70}#bgm .music-icon{font-size:1.2rem}#bgm.on{animation:none;background:#883c52;color:white}#bgm.off{opacity:1}#bgm.off::after{display:none}
 .sg{min-width:0}.song{min-width:0}.song iframe{display:block;max-width:100%}.no-3d header{min-height:65svh}.no-3d #gate{align-items:center}
+
+/* Mobile readability and system dark-mode fix */
+:root[data-theme="light"]{color-scheme:light;--ink:#382b32;--bg1:#f9eee8;--bg2:#f3d9d9;--card:#fffaf5;--coral:#9b4358;--mint:#e8c9bd;--butter:#f6e0ce}
+.letter,.letter p{color:#493139;-webkit-text-fill-color:#493139;opacity:1}
+.letter{background:#fff9f0;overflow-wrap:break-word}
+#c3{z-index:1}
+@media(max-width:600px){.letter{font-size:1.45rem;line-height:1.6;padding:18px 14px}.letter p{margin-bottom:20px}}
 </style></head><body>
 <canvas id="c3" aria-hidden="true"></canvas><div id="say" role="status"></div>
 
@@ -127,7 +134,7 @@ section{max-width:960px;margin:60px auto;padding:0 20px;scroll-margin-top:70px}.
 
 <section id="buket"><div class="card"><div class="eyebrow">05 / FOREVER</div><h2>Flowers that never fade</h2><p class="small" style="text-align:center">Tap each bud to bloom. Drag to rotate the bouquet.</p>
 <canvas id="bq" role="img" aria-label="Interactive 3D bouquet"></canvas><p style="text-align:center;margin:6px 0"><button class="btn m" id="bqall">Bloom them all</button></p><div id="bqmsg"></div></div></section>
-<footer>Made with love, by Ken</footer>
+<footer>Made with love, by Ken ♡</footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -136,14 +143,8 @@ section{max-width:960px;margin:60px auto;padding:0 20px;scroll-margin-top:70px}.
 const C={
  pass:"260826", hint:"Hint: DDMMYY — the day we first chatted.",
  title:"Two months of us.", sub:"Every little moment with you is a favorite of mine.",
- say:["Happy second monthsary!","Ken told me that he loves you!","Purr purr…","Hehe, that tickles!","You are adorable!"],
- letter:[
-  "My love,",
-  "I hope you know how much having you in my life means to me. I love the little things we share, the random conversations, the laughter, and even the quiet moments when we're simply there for each other. Somehow, you make even the most ordinary days feel a little more special.",
-  "I know love isn't about getting everything right. It's about choosing each other, being patient, and making an effort even on the days when things aren't easy. I want to keep doing that with you, and keep finding new ways to make you feel loved.",
-  "Happy second monthsary, sweetheart. I'm grateful for every moment we've shared so far, and I look forward to making many more memories with you. I hope this is only the beginning of something truly beautiful.",
-  "Always yours, Ken"
-],
+ say:["Happy second monthsary!","Ken told me he loves you!","Purr purr…","Hehe, that tickles!","You are adorable!"],
+ letter:["My love,","Thank you for being the place that feels most like home. From our random conversations to our shared laughter and the quiet moments spent waiting for each other, everything makes me love you a little more.","I cannot promise perfection, but I promise to keep learning how to love you better.","Happy second monthsary. Here’s to all the beautiful months ahead of us.","Forever yours, Ken"],
  photos:[["images/01.jpg","On a date"],["images/02.jpg","My love"],["images/03.jpg","Cute selfie"],["images/04.jpg","My favorite one"]],
  songs:[["5y2ijHECwFYWqcAHKTZgzD","Risk It All — Bruno Mars","For the love worth choosing."],["2afCBiru10AFckfOa49wIa","You & I — One Direction","For the world we make together."],["5JESuE80fvausWHjcT9QVh","Aku Milikmu — Dewa 19","For the feeling of belonging."]],
  quiz:[["Who is my favorite person?",["Baila","My beloved Baila","My lovely Baila","Baila Baila Baila"],2],["When do I miss you most?",["In the morning","At night","When it rains","All the time"],3],["What do I love most about you?",["Your smile","Your voice","Your patience","Everything"],3]],
@@ -185,7 +186,7 @@ try{(function(){
  for(let k=-1;k<2;k++)add(G,dark,head,k*.16,.62,.88,.04,.15,.03);
  const tail=[];for(let i=0;i<8;i++)tail.push(add(G,i==7?cream:fur,cat,0,0,0,.2-i*.008,.2-i*.008,.2-i*.008));
  // hearts
- const cv=document.createElement("canvas");cv.width=cv.height=64;const cx=cv.getContext("2d");cx.font="46px serif";cx.textAlign="center";cx.textBaseline="middle";cx.fillText("✦",32,36);
+ const cv=document.createElement("canvas");cv.width=cv.height=64;const cx=cv.getContext("2d");cx.font="46px serif";cx.textAlign="center";cx.textBaseline="middle";cx.fillStyle="#c78b9b";cx.fillText("✦",32,36);
  const tex=new THREE.CanvasTexture(cv),hs=[];let w=5,h=3.3;
  for(let i=0;i<28;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));s.userData={vy:.004+Math.random()*.006,sw:Math.random()*6,b:0,vx:0};
   s.scale.setScalar(.3+Math.random()*.3);s.position.set((Math.random()-.5)*2*w,(Math.random()-.5)*2*h,Math.random()*2-2);if(i>=6)s.visible=false;S.add(s);hs.push(s)}
